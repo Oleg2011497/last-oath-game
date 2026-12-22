@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 class_name GameHUD
 
 signal attack_pressed
@@ -18,6 +18,7 @@ var joystick_position := joystick_center
 var font: Font
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	font = ThemeDB.fallback_font
 	set_process(true)
 
