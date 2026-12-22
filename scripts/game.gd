@@ -2,8 +2,11 @@ extends Node2D
 
 const PlayerScript = preload("res://scripts/player.gd")
 const EnemyScript = preload("res://scripts/enemy.gd")
+const ServicesScript = preload("res://scripts/game_services.gd")
 
 var player
+var services
+var attack_cooldown := 0.0
 var enemies: Array[Node2D] = []
 var kills := 0
 var spawn_timer := 0.0
@@ -18,6 +21,8 @@ var dragon_spawned := false
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("#101b20"))
+	services = ServicesScript.new()
+	add_child(services)
 	player = PlayerScript.new()
 	player.position = Vector2(480, 270)
 	add_child(player)
@@ -26,6 +31,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	notice_time = maxf(0.0, notice_time - delta)
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	spawn_timer += delta
 	if kills < 8 and enemies.size() < 7 and spawn_timer > 3.0:
 		spawn_timer = 0.0
@@ -51,6 +57,9 @@ func spawn_enemy(at: Vector2) -> void:
 	enemies.append(enemy)
 
 func attack() -> void:
+	if attack_cooldown > 0.0:
+		return
+	attack_cooldown = 0.42
 	for enemy in enemies.duplicate():
 		if is_instance_valid(enemy) and player.position.distance_to(enemy.position) < 92.0:
 			enemy.take_damage(1)
@@ -58,6 +67,7 @@ func attack() -> void:
 				enemies.erase(enemy)
 				enemy.queue_free()
 				kills += 1
+				services.record_undead_defeat()
 				if kills >= 8 and not dragon_spawned:
 					dragon_spawned = true
 					notice = "Пепельный дракон пробудился!"
@@ -100,7 +110,7 @@ func _draw() -> void:
 		draw_circle(p, 17, Color("#263b31"))
 		draw_rect(Rect2(p.x - 3, p.y - 8, 6, 16), Color("#604b32"))
 	draw_rect(Rect2(18, 16, 270, 62), Color(0.02, 0.04, 0.05, 0.82), true, 10)
-	draw_string(ThemeDB.fallback_font, Vector2(32, 40), "ЭДРАН • РЫЦАРЬ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#f0d8a3"))
+	draw_string(ThemeDB.fallback_font, Vector2(32, 40), "ЭДРАН • %s" % services.progression.active_class, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#f0d8a3"))
 	draw_rect(Rect2(32, 50, 160, 12), Color("#442b2b"), true, 4)
 	draw_rect(Rect2(32, 50, 145, 12), Color("#a83e3e"), true, 4)
 	draw_rect(Rect2(690, 16, 250, 62), Color(0.02, 0.04, 0.05, 0.82), true, 10)
