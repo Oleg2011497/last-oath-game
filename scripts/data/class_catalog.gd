@@ -3,7 +3,7 @@ class_name ClassCatalog
 
 const CLASSES := {
 	"Рыцарь": {
-		"health_bonus": 15, "defense_bonus": 20, "speed_bonus": 0,
+			"health_bonus": 15, "defense_bonus": 20, "speed_bonus": 0,
 		"physical_bonus": 0, "magic_bonus": 0, "crit_bonus": 0,
 		"resource_bonus": 0, "skill": "Стальная стена",
 		"description": "Крепкий защитник, выдерживающий тяжёлые удары."
@@ -34,8 +34,8 @@ const CLASSES := {
 	}
 }
 
-static func get_class_data(class_name: String) -> Dictionary:
-	return CLASSES.get(class_name, CLASSES["Рыцарь"]).duplicate(true)
+static func get_class_data(class_id: String) -> Dictionary:
+	return CLASSES.get(class_id, CLASSES["Рыцарь"]).duplicate(true)
 
 static func get_class_names() -> Array:
 	return CLASSES.keys()
