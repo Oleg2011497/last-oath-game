@@ -60,6 +60,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LastOath-Android-APK
-          path: build/LastOath-debug.apk
+          path: build/Android/LastOath-debug.apk
           if-no-files-found: error
           retention-days: 14
