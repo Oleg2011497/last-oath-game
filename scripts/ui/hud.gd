@@ -8,6 +8,7 @@ signal character_pressed
 signal quest_pressed
 
 var state: GameState
+var potion_count := 0
 var joystick_vector := Vector2.ZERO
 var joystick_active := false
 var attack_button := Rect2(790, 385, 130, 130)
@@ -48,12 +49,8 @@ func _draw() -> void:
 	draw_rect(potion_button, Color(0.12, 0.28, 0.20, 0.88), true, 12)
 	draw_rect(potion_button, Color("#b5a17a"), false, 12, 2.0)
 	draw_string(font, Vector2(650, 457), "ЗЕЛЬЕ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#e5f4d8"))
-	draw_string(font, Vector2(650, 475), "x%d" % _potion_count(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#e5f4d8"))
+	draw_string(font, Vector2(650, 475), "x%d" % potion_count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#e5f4d8"))
 
-func _potion_count() -> int:
-	if state == null:
-		return 0
-	return 0
 
 func _draw_menu_button(rect: Rect2, label: String) -> void:
 	draw_rect(rect, Color(0.04, 0.07, 0.08, 0.88), true, 7)
