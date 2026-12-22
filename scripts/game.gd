@@ -13,6 +13,7 @@ var active_panel: Control
 var enemies: Array[Node2D] = []
 var kills := 0
 var spawn_timer := 0.0
+var autosave_timer := 0.0
 var notice := "Убей 8 мертвецов"
 var notice_time := 5.0
 var dragon_spawned := false
@@ -40,6 +41,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	notice_time = maxf(0.0, notice_time - delta)
 	spawn_timer += delta
+	autosave_timer += delta
+	if autosave_timer >= 15.0:
+		autosave_timer = 0.0
+		_save_progress()
 	if kills < 8 and enemies.size() < 7 and spawn_timer > 3.0:
 		spawn_timer = 0.0
 		spawn_enemy(Vector2(randf_range(70, 890), randf_range(110, 460)))
@@ -83,9 +88,11 @@ func _on_potion_pressed() -> void:
 	if active_panel != null:
 		return
 	if services.inventory.remove_item("healing_potion"):
-		services.state.health = mini(services.state.max_health, services.state.health + 45)
+		var item_data: Dictionary = ItemCatalog.get_item("healing_potion")
+		var healing := int(item_data.get("heal", 35))
+		services.state.health = mini(services.state.max_health, services.state.health + healing)
 		hud.potion_count = services.inventory.count_item("healing_potion")
-		notice = "Здоровье восстановлено"
+		notice = "Здоровье восстановлено на %d" % healing
 		notice_time = 2.0
 		_save_progress()
 	else:
