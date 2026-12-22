@@ -11,6 +11,9 @@ var seasons := SeasonSystem.new()
 var progression := ClassProgression.new()
 var combat := CombatSystem.new()
 var save_system: SaveSystem
+var merchant := MerchantSystem.new()
+var steward := KingdomSteward.new()
+var dialogue := DialogueSystem
 
 func _ready() -> void:
 	save_system = SaveSystem.new()
