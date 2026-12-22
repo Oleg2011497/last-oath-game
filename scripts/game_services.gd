@@ -13,7 +13,7 @@ var combat := CombatSystem.new()
 var save_system: SaveSystem
 var merchant := MerchantSystem.new()
 var steward := KingdomSteward.new()
-var dialogue := DialogueSystem
+var dialogue := DialogueSystem.new()
 
 func _ready() -> void:
 	save_system = SaveSystem.new()
