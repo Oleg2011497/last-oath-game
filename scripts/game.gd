@@ -27,8 +27,10 @@ func _ready() -> void:
 	add_child(player)
 	hud = HUDScript.new()
 	hud.state = services.state
+	hud.potion_count = services.inventory.count_item("healing_potion")
 	add_child(hud)
 	hud.attack_pressed.connect(_on_attack_pressed)
+	hud.potion_pressed.connect(_on_potion_pressed)
 	hud.inventory_pressed.connect(func(): show_panel("Инвентарь", inventory_lines()))
 	hud.character_pressed.connect(func(): show_panel("Герой", character_lines()))
 	hud.quest_pressed.connect(func(): show_panel("Задание", quest_lines()))
@@ -76,6 +78,19 @@ func _on_attack_pressed() -> void:
 					_spawn_dragon()
 				_save_progress()
 			return
+
+func _on_potion_pressed() -> void:
+	if active_panel != null:
+		return
+	if services.inventory.remove_item("healing_potion"):
+		services.state.health = mini(services.state.max_health, services.state.health + 45)
+		hud.potion_count = services.inventory.count_item("healing_potion")
+		notice = "Здоровье восстановлено"
+		notice_time = 2.0
+		_save_progress()
+	else:
+		notice = "Зелья закончились"
+		notice_time = 2.0
 
 func _spawn_dragon() -> void:
 	dragon_spawned = true
