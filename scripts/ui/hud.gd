@@ -8,6 +8,8 @@ signal character_pressed
 signal quest_pressed
 
 var state: GameState
+var player_position := Vector2(480, 270)
+var enemy_positions: Array[Vector2] = []
 var potion_count := 0
 var joystick_vector := Vector2.ZERO
 var joystick_active := false
@@ -40,6 +42,7 @@ func _draw() -> void:
 	_draw_menu_button(quest_button, "ЗАДАНИЕ")
 	_draw_menu_button(character_button, "ГЕРОЙ")
 	_draw_menu_button(inventory_button, "СУМКА")
+	_draw_minimap()
 	draw_circle(joystick_center, 62, Color(0.05, 0.07, 0.08, 0.48))
 	draw_arc(joystick_center, 62, 0.0, TAU, 48, Color("#b5a17a"), 2.0)
 	draw_circle(joystick_position, 27, Color(0.72, 0.65, 0.48, 0.72))
@@ -51,6 +54,17 @@ func _draw() -> void:
 	draw_string(font, Vector2(650, 457), "ЗЕЛЬЕ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#e5f4d8"))
 	draw_string(font, Vector2(650, 475), "x%d" % potion_count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#e5f4d8"))
 
+
+func _draw_minimap() -> void:
+	var box := Rect2(820, 145, 112, 76)
+	draw_rect(box, Color(0.025, 0.045, 0.04, 0.9), true, 7)
+	draw_rect(box, Color("#b5a17a"), false, 7, 2.0)
+	for p in enemy_positions:
+		var dot := Vector2(826.0 + p.x / 960.0 * 100.0, 151.0 + p.y / 540.0 * 64.0)
+		draw_circle(dot, 2.5, Color("#c65a50"))
+	var hero_dot := Vector2(826.0 + player_position.x / 960.0 * 100.0, 151.0 + player_position.y / 540.0 * 64.0)
+	draw_circle(hero_dot, 4.0, Color("#f4d27c"))
+	draw_string(font, Vector2(826, 236), "КАРТА", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f0d8a3"))
 
 func _draw_menu_button(rect: Rect2, label: String) -> void:
 	draw_rect(rect, Color(0.04, 0.07, 0.08, 0.88), true, 7)
