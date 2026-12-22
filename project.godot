@@ -1,10 +1,10 @@
 config_version=5
 
 [application]
-config/name="Последний клятвенный"
+config/name="last"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Мрачная фэнтези action-RPG: первый игровой прототип."
+config/description="Мрачная фэнтези action-RPG: Последний клятвенный."
 
 [display]
 window/size/viewport_width=960
