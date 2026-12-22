@@ -33,7 +33,8 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if state == null:
 		return
-	draw_rect(Rect2(16, 14, 260, 65), Color(0.02, 0.04, 0.05, 0.82), true, 10)
+	draw_rect(Rect2(12, 12, 278, 76), Color(0.025, 0.045, 0.05, 0.9), true, 12)
+	draw_rect(Rect2(12, 12, 278, 76), Color("#9c8055"), false, 12, 2.0)
 	draw_string(font, Vector2(30, 38), "%s • Ур. %d" % [state.player_name, state.level], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#f0d8a3"))
 	draw_rect(Rect2(30, 49, 190, 12), Color("#442b2b"), true, 4)
 	var ratio := clampf(float(state.health) / maxf(1.0, float(state.max_health)), 0.0, 1.0)
@@ -43,13 +44,16 @@ func _draw() -> void:
 	_draw_menu_button(character_button, "ГЕРОЙ")
 	_draw_menu_button(inventory_button, "СУМКА")
 	_draw_minimap()
+	draw_circle(joystick_center, 66, Color(0.025, 0.04, 0.045, 0.72))
 	draw_circle(joystick_center, 62, Color(0.05, 0.07, 0.08, 0.48))
 	draw_arc(joystick_center, 62, 0.0, TAU, 48, Color("#b5a17a"), 2.0)
 	draw_circle(joystick_position, 27, Color(0.72, 0.65, 0.48, 0.72))
-	draw_rect(attack_button, Color(0.38, 0.12, 0.10, 0.78), true, 18)
+	draw_rect(attack_button, Color(0.30, 0.075, 0.065, 0.9), true, 22)
+	draw_rect(attack_button, Color("#d5a45e"), false, 22, 2.5)
 	draw_arc(attack_button.get_center(), 53, 0.0, TAU, 48, Color("#e2b36d"), 3.0)
-	draw_string(font, Vector2(812, 462), "УДАР", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#fff0d0"))
-	draw_rect(potion_button, Color(0.12, 0.28, 0.20, 0.88), true, 12)
+	draw_string(font, Vector2(808, 462), "МЕЧ", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("#fff0d0"))
+	draw_string(font, Vector2(805, 483), "АТАКА", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#d9bd8d"))
+	draw_rect(potion_button, Color(0.07, 0.20, 0.15, 0.92), true, 12)
 	draw_rect(potion_button, Color("#b5a17a"), false, 12, 2.0)
 	draw_string(font, Vector2(650, 457), "ЗЕЛЬЕ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#e5f4d8"))
 	draw_string(font, Vector2(650, 475), "x%d" % potion_count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#e5f4d8"))
@@ -57,7 +61,7 @@ func _draw() -> void:
 
 func _draw_minimap() -> void:
 	var box := Rect2(820, 145, 112, 76)
-	draw_rect(box, Color(0.025, 0.045, 0.04, 0.9), true, 7)
+	draw_rect(box, Color(0.025, 0.045, 0.04, 0.94), true, 9)
 	draw_rect(box, Color("#b5a17a"), false, 7, 2.0)
 	for p in enemy_positions:
 		var dot := Vector2(826.0 + p.x / 960.0 * 100.0, 151.0 + p.y / 540.0 * 64.0)
