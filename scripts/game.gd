@@ -14,7 +14,7 @@ var enemies: Array[Node2D] = []
 var kills := 0
 var spawn_timer := 0.0
 var autosave_timer := 0.0
-var notice := "Убей 8 мертвецов"
+var notice := "Эйдран: клятва ещё не исполнена..."
 var notice_time := 5.0
 var dragon_spawned := false
 
@@ -60,6 +60,11 @@ func _physics_process(delta: float) -> void:
 		return
 	player.move_direction = hud.joystick_vector
 	player.tick(delta)
+	hud.player_position = player.position
+	hud.enemy_positions.clear()
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			hud.enemy_positions.append(enemy.position)
 	for enemy in enemies:
 		if is_instance_valid(enemy):
 			enemy.chase(player.position, delta)
@@ -82,6 +87,7 @@ func spawn_enemy(at: Vector2) -> void:
 func _on_attack_pressed() -> void:
 	if active_panel != null:
 		return
+	player.play_attack()
 	for enemy in enemies.duplicate():
 		if is_instance_valid(enemy) and player.position.distance_to(enemy.position) < 92.0:
 			enemy.take_damage(1)
@@ -158,7 +164,11 @@ func character_lines() -> Array[String]:
 
 func quest_lines() -> Array[String]:
 	return [
-		"Очистить окрестности от мертвецов",
+		"ГЛАВА I — ПОСЛЕДНЯЯ КЛЯТВА",
+		"Королевство Эйрдан пало под проклятием Пепельной короны.",
+		"Сир Эдран — последний рыцарь Ордена Пепла.",
+		"У костра старый летописец просил найти источник скверны.",
+		"Цель: очистить окрестности от мертвецов.",
 		"Побеждено: %d / 8" % services.state.defeated_undead,
 		"Награда: опыт и путь к Пепельному дракону"
 	]
