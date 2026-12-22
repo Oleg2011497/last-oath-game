@@ -152,7 +152,8 @@ func _save_progress() -> void:
 		"defeated_undead": services.state.defeated_undead,
 		"active_class": services.progression.active_class,
 		"kills": kills,
-		"dragon_spawned": dragon_spawned
+		"dragon_spawned": dragon_spawned,
+		"inventory": services.inventory.items
 	}
 	services.save_system.save_data(data)
 
@@ -160,6 +161,10 @@ func _load_progress() -> void:
 	var data: Dictionary = services.save_system.load_data()
 	if data.is_empty():
 		return
+	services.inventory.items.clear()
+	for saved_item in data.get("inventory", []):
+		if saved_item is Dictionary:
+			services.inventory.items.append(saved_item.duplicate(true))
 	services.state.gold = int(data.get("gold", services.state.gold))
 	services.state.level = int(data.get("level", services.state.level))
 	services.state.experience = int(data.get("experience", services.state.experience))
