@@ -2,6 +2,7 @@ extends Control
 class_name GameHUD
 
 signal attack_pressed
+signal potion_pressed
 signal inventory_pressed
 signal character_pressed
 signal quest_pressed
@@ -10,6 +11,7 @@ var state: GameState
 var joystick_vector := Vector2.ZERO
 var joystick_active := false
 var attack_button := Rect2(790, 385, 130, 130)
+var potion_button := Rect2(635, 420, 112, 62)
 var inventory_button := Rect2(820, 92, 110, 42)
 var character_button := Rect2(700, 92, 110, 42)
 var quest_button := Rect2(580, 92, 110, 42)
@@ -43,6 +45,15 @@ func _draw() -> void:
 	draw_rect(attack_button, Color(0.38, 0.12, 0.10, 0.78), true, 18)
 	draw_arc(attack_button.get_center(), 53, 0.0, TAU, 48, Color("#e2b36d"), 3.0)
 	draw_string(font, Vector2(812, 462), "УДАР", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#fff0d0"))
+	draw_rect(potion_button, Color(0.12, 0.28, 0.20, 0.88), true, 12)
+	draw_rect(potion_button, Color("#b5a17a"), false, 12, 2.0)
+	draw_string(font, Vector2(650, 457), "ЗЕЛЬЕ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#e5f4d8"))
+	draw_string(font, Vector2(650, 475), "x%d" % _potion_count(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#e5f4d8"))
+
+func _potion_count() -> int:
+	if state == null:
+		return 0
+	return 0
 
 func _draw_menu_button(rect: Rect2, label: String) -> void:
 	draw_rect(rect, Color(0.04, 0.07, 0.08, 0.88), true, 7)
@@ -66,6 +77,8 @@ func _handle_touch(pos: Vector2, pressed: bool) -> void:
 		return
 	if attack_button.has_point(pos):
 		attack_pressed.emit()
+	elif potion_button.has_point(pos):
+		potion_pressed.emit()
 	elif inventory_button.has_point(pos):
 		inventory_pressed.emit()
 	elif character_button.has_point(pos):
