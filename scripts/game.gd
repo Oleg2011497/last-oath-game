@@ -42,13 +42,17 @@ func _process(delta: float) -> void:
 	notice_time = maxf(0.0, notice_time - delta)
 	spawn_timer += delta
 	autosave_timer += delta
-	if autosave_timer >= 15.0:
+	if autosave_timer >= 300.0:
 		autosave_timer = 0.0
 		_save_progress()
 	if kills < 8 and enemies.size() < 7 and spawn_timer > 3.0:
 		spawn_timer = 0.0
 		spawn_enemy(Vector2(randf_range(70, 890), randf_range(110, 460)))
 	queue_redraw()
+
+func _exit_tree() -> void:
+	if is_instance_valid(services) and services.save_system != null:
+		_save_progress()
 
 func _physics_process(delta: float) -> void:
 	if active_panel != null:
