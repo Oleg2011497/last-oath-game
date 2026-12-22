@@ -63,6 +63,15 @@ func _physics_process(delta: float) -> void:
 	for enemy in enemies:
 		if is_instance_valid(enemy):
 			enemy.chase(player.position, delta)
+			if enemy.can_attack(player.position):
+				enemy.attack_player(services.state)
+				hud.queue_redraw()
+				if services.state.health <= 0:
+					services.state.health = services.state.max_health
+					player.position = Vector2(480, 270)
+					notice = "Эдран пал в бою. Вы восстановились у лагеря."
+					notice_time = 4.0
+					_save_progress()
 
 func spawn_enemy(at: Vector2) -> void:
 	var enemy = EnemyScript.new()
