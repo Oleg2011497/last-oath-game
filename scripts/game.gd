@@ -199,14 +199,36 @@ func _load_progress() -> void:
 	notice_time = 3.0
 
 func _draw() -> void:
-	for x in range(0, 960, 64):
-		for y in range(0, 540, 64):
-			var tile := Color("#20352d") if ((x / 64 + y / 64) % 2 == 0) else Color("#1c302a")
-			draw_rect(Rect2(x, y, 64, 64), tile)
-	for i in range(9):
-		var p := Vector2(55 + i * 112, 185 + sin(float(i) * 1.7) * 80)
-		draw_circle(p, 17, Color("#263b31"))
-		draw_rect(Rect2(p.x - 3, p.y - 8, 6, 16), Color("#604b32"))
+	# Continuous forest floor: no checkerboard tile pattern.
+	draw_rect(Rect2(0, 0, 960, 540), Color("#263b32"))
+	# Soft irregular moss and soil patches, placed deterministically.
+	for i in range(34):
+		var x := float((i * 173 + 41) % 960)
+		var y := float((i * 97 + 29) % 540)
+		var radius := float(18 + (i * 11) % 24)
+		var shade := Color("#2d4938") if i % 3 == 0 else Color("#22372f")
+		draw_circle(Vector2(x, y), radius, shade)
+	# Winding worn-earth path through the clearing.
+	var path_points := PackedVector2Array([
+		Vector2(-20, 360), Vector2(125, 325), Vector2(265, 350),
+		Vector2(405, 315), Vector2(560, 330), Vector2(710, 285),
+		Vector2(980, 305), Vector2(980, 390), Vector2(720, 365),
+		Vector2(560, 410), Vector2(390, 390), Vector2(245, 420),
+		Vector2(100, 395), Vector2(-20, 430)
+	])
+	draw_colored_polygon(path_points, Color("#554b38"))
+	for i in range(90):
+		var x := float((i * 83 + 17) % 960)
+		var y := float((i * 137 + 53) % 540)
+		if (i % 4) != 0:
+			draw_line(Vector2(x, y), Vector2(x + 3, y - 5), Color("#58734a"), 2.0)
+		else:
+			draw_circle(Vector2(x, y), 2.5, Color("#77805a"))
+	# Ruined stones and old tree trunks at the clearing edges.
+	for p in [Vector2(70, 145), Vector2(860, 135), Vector2(825, 455), Vector2(145, 470), Vector2(520, 95)]:
+		draw_circle(p, 22, Color("#182923"))
+		draw_circle(p + Vector2(-5, -4), 14, Color("#314637"))
+		draw_rect(Rect2(p.x - 4, p.y + 10, 8, 22), Color("#59452f"))
 	if notice_time > 0.0:
 		draw_rect(Rect2(290, 92, 380, 38), Color(0.02, 0.04, 0.05, 0.75), true, 8)
 		draw_string(ThemeDB.fallback_font, Vector2(305, 117), notice, HORIZONTAL_ALIGNMENT_LEFT, 350, 15, Color("#f6e8c7"))
